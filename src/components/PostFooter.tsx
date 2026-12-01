@@ -2,6 +2,9 @@ import type {Post} from '@/sanity/types'
 import {CitationBlock} from '@/components/CitationBlock'
 import {CtaLink} from '@/components/CtaLink'
 
+// The quote form is a drawer on the main site with no deep link; /pricing hosts its trigger.
+const QUOTE_URL = 'https://www.doubleword.ai/pricing'
+
 /**
  * End-of-post block: Doubleword branding / CTA + a copyable BibTeX citation.
  * Rendered inside the article column so it inherits the post width.
@@ -41,11 +44,10 @@ export function PostFooter({post, siteUrl}: {post: Post; siteUrl: string}) {
           <span>About Doubleword</span>
         </div>
         <p>
-          Doubleword is an inference provider delivering highly efficient inference for
-          open-source and custom models. By optimizing the full stack for throughput&mdash;from
-          hardware to inference engine&mdash;we offer some of the lowest token costs available on
-          the market. That means abundant, affordable tokens for background agents, data processing, batch
-          inference, and embeddings.
+          Doubleword is an inference provider built for the most token-hungry workloads. We
+          optimise the full stack, from hardware to inference engine, to get the most tokens out
+          of every GPU second, so you get abundant, affordable tokens for long-running agentic
+          workloads.
         </p>
         <div className="post-cta-actions">
           <CtaLink
@@ -55,13 +57,22 @@ export function PostFooter({post, siteUrl}: {post: Post; siteUrl: string}) {
             ctaLocation="post_footer"
             className="post-cta-button"
           >
-            Start building with free credits
+            Get API key
             <span aria-hidden="true">&rarr;</span>
+          </CtaLink>
+          <CtaLink
+            destination={QUOTE_URL}
+            postSlug={post.slug.current}
+            postTitle={post.title ?? ''}
+            ctaLocation="post_footer_quote"
+            className="post-cta-button post-cta-button-secondary"
+          >
+            Request a quote
           </CtaLink>
         </div>
         <p className="post-cta-hiring">
-          Interested in helping us make inference 100x more efficient? We&rsquo;re hiring&mdash;reach us
-          at <a href="mailto:careers@doubleword.ai">careers@doubleword.ai</a>.
+          Want to help push the frontier of inference engineering? We&rsquo;re hiring:{' '}
+          <a href="mailto:careers@doubleword.ai">careers@doubleword.ai</a>.
         </p>
       </aside>
 
