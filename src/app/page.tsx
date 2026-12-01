@@ -5,6 +5,7 @@ import {PostLink} from '@/components/PostLink'
 import {PaginationLink} from '@/components/PaginationLink'
 import {ApiLink} from '@/components/ApiLink'
 import {ThemeToggle} from '@/components/ThemeToggle'
+import {DoublewordLogo} from '@/components/DoublewordLogo'
 
 const POSTS_PER_PAGE = 12
 
@@ -37,25 +38,20 @@ export default async function IndexPage({
         {/* Refined Header with Brand Typography */}
         <header className="mb-10">
           <div className="flex items-center justify-between gap-2">
-            <a href="/" className="flex items-center gap-4 mb-2">
-              <img
-                src="/doubleword-icon.png"
-                alt="Doubleword"
-                className="h-10 w-10 animate-header-logo"
-              />
-              <h1 className="brand-title animate-header-title">
-                <span className="brand-title-double">Double</span>
-                <span className="brand-title-word">word</span>
-              </h1>
-            </a>
+            <h1 className="m-0">
+              <a
+                href="https://doubleword.ai"
+                title="Back to doubleword.ai"
+                className="block text-[--foreground] transition-opacity hover:opacity-75 animate-header-logo"
+              >
+                <DoublewordLogo title="Doubleword" className="h-9 sm:h-10 w-auto" />
+              </a>
+            </h1>
             <div className="flex items-center gap-1">
               <ApiLink />
               <ThemeToggle />
             </div>
           </div>
-          <p className="brand-tagline text-[--muted] text-[0.85rem] ml-[3.5rem] animate-header-tagline">
-            Notes on Building AI Systems
-          </p>
         </header>
 
         {/* Blog Posts */}
