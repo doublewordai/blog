@@ -2,8 +2,8 @@ import type {Post} from '@/sanity/types'
 import {CitationBlock} from '@/components/CitationBlock'
 import {CtaLink} from '@/components/CtaLink'
 
-// The quote form is a drawer on the main site with no deep link; /pricing hosts its trigger.
-const QUOTE_URL = 'https://www.doubleword.ai/pricing'
+// The quote form is a drawer on the main site with no deep link; its trigger is on the home page.
+const QUOTE_URL = 'https://doubleword.ai'
 
 /**
  * End-of-post block: Doubleword branding / CTA + a copyable BibTeX citation.
