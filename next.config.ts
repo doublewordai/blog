@@ -17,6 +17,17 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // Renamed posts: keep old URLs working
+  async redirects() {
+    return [
+      {
+        source: '/his-majestys-token-service',
+        destination: '/sovereign-token-service',
+        permanent: true,
+      },
+    ]
+  },
+
   // PostHog reverse proxy configuration
   async rewrites() {
     return [
