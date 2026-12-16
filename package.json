@@ -55,7 +55,13 @@
     "dompurify": "^3.5.0",
     "tar": "^8.0.0",
     "cross-spawn": "^7.1.1",
-    "ws": "^8.23.0"
+    "ws": "^8.23.0",
+    "@sanity/cli-build": {
+      "node-html-parser": "^9.0.22"
+    },
+    "minimatch@>=7 <11.0.8": "^11.0.8",
+    "postcss-selector-parser": "^6.1.5",
+    "katex": "$katex"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
